@@ -1,5 +1,5 @@
 /**
- * ExcellentExport 3.9.16
+ * ExcellentExport 3.9.17
  * A client side Javascript export to Excel.
  *
  * @author: Jordi Burgos (jordiburgos@gmail.com)
@@ -55,7 +55,7 @@ export type ExcellentExportType = {
 
 const ExcellentExport = function() {
 
-    const version = "3.9.16";
+    const version = "3.9.17";
 
     /*
      ExcellentExport.convert(options, sheets);

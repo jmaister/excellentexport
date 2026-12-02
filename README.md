@@ -20,6 +20,11 @@
 
 # Revision history:
 
+### 3.9.17
+
+* Fixed removeColumns removing the wrong columns when column indexes are 10 or higher.
+* _Update npm dependencies to fix vulnerabilities_
+
 ### 3.9.16
 
 * _Update npm dependencies to fix vulnerabilities_
