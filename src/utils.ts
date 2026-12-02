@@ -196,7 +196,10 @@ export const string2ArrayBuffer = function (s:string): ArrayBuffer {
 };
 
 export const removeColumns = function(dataArray:any[][], columnIndexes:number[]) {
-    const uniqueIndexes = [...new Set(columnIndexes)].sort().reverse();
+    // Sort numerically (not the default lexicographic sort, which puts 10 before 2)
+    // and in descending order, so the highest index is removed first and the
+    // lower indexes still point to the right columns.
+    const uniqueIndexes = [...new Set(columnIndexes)].sort((a, b) => b - a);
     uniqueIndexes.forEach(function(columnIndex) {
         dataArray.forEach(function(row) {
             row.splice(columnIndex, 1);

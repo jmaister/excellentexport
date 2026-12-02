@@ -95,4 +95,25 @@ describe('Test utility functions: removeColumns', () => {
         expect(columns[1]).toEqual(['e']);
     });
 
+    // Regression test for https://github.com/jmaister/excellentexport/issues/727
+    it('should remove columns with index 10+ in numeric order', () => {
+        const headers = Array.from({ length: 15 }, (_, i) => 'c' + i);
+        const columns = [headers.slice()];
+
+        removeColumns(columns, [2, 10]);
+        expect(columns[0]).toEqual(
+            ['c0', 'c1', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c11', 'c12', 'c13', 'c14']
+        );
+    });
+
+    it('should remove mixed single and two-digit indexes correctly', () => {
+        const headers = Array.from({ length: 15 }, (_, i) => 'c' + i);
+        const columns = [headers.slice()];
+
+        removeColumns(columns, [0, 6, 10, 13]);
+        expect(columns[0]).toEqual(
+            ['c1', 'c2', 'c3', 'c4', 'c5', 'c7', 'c8', 'c9', 'c11', 'c12', 'c14']
+        );
+    });
+
 });
