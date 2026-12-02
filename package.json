@@ -26,18 +26,18 @@
   },
   "main": "dist/excellentexport.js",
   "devDependencies": {
-    "@types/node": "26.4.0",
+    "@types/node": "26.6.11",
     "@typescript/typescript6": "6.0.2",
-    "@vitest/browser-playwright": "4.1.11",
-    "@vitest/coverage-v8": "4.1.11",
-    "puppeteer": "25.9.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "puppeteer": "26.0.0",
     "ts-loader": "9.6.2",
     "ts-node": "10.9.2",
     "typescript": "7.0.2",
-    "vite": "8.2.2",
-    "vite-plugin-dts": "5.0.3",
+    "vite": "8.4.1",
+    "vite-plugin-dts": "5.1.2",
     "vite-tsconfig-paths": "6.1.1",
-    "vitest": "4.1.11",
+    "vitest": "5.1.2",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   }
 }
