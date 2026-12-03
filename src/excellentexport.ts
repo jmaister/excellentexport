@@ -13,13 +13,6 @@ import type {CellFormats, FormatDefinition} from './format';
 
 import * as utils from './utils';
 
-// Fix for IE11: https://stackoverflow.com/questions/69485778/new-typescript-version-does-not-include-window-navigator-mssaveblob
-declare global {
-    interface Navigator {
-        msSaveBlob?: (blob: any, defaultName?: string) => boolean
-    }
-}
-
 export interface ConvertOptions {
     anchor?: (string|HTMLAnchorElement),
     openAsDownload?: boolean,
@@ -197,11 +190,6 @@ const ExcellentExport = function() {
         try {
             const blob = new Blob([utils.string2ArrayBuffer(wbOut)], { type: "application/octet-stream" });
             const filename = (options.filename || 'download') + '.' + options.format;
-            // Support for IE.
-            if (window.navigator.msSaveBlob) {
-                window.navigator.msSaveBlob(blob, filename);
-                return false;
-            }
             if (options.anchor) {
                 const anchor = utils.getAnchor(options.anchor);
                 anchor.href = window.URL.createObjectURL(blob);

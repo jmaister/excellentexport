@@ -23,6 +23,7 @@
 ### 3.9.17
 
 * Fixed removeColumns removing the wrong columns when column indexes are 10 or higher.
+* Removed Internet Explorer support: the `msSaveBlob` code path and the *data:* URL fallback are gone. Downloads always use `URL.createObjectURL`. Supported browsers: Chrome, Edge, Firefox and Safari. `convert()` now always returns the workbook string (it used to return `false` in IE).
 * _Update npm dependencies to fix vulnerabilities_
 
 ### 3.9.16
@@ -217,7 +218,10 @@
 
  - Firefox
  - Chrome
- - Internet Explorer 11+
+ - Edge (Chromium)
+ - Safari
+
+Internet Explorer is not supported (see the 3.9.17 notes). The library needs `Blob` and `URL.createObjectURL`, and it uses modern JavaScript syntax in the bundle (optional chaining, nullish coalescing and logical assignment).
 
 # Install
 
@@ -375,9 +379,7 @@ Example:
 
 # Notes
 
- - IE8 or lower do not support *data:* url schema.
- - IE9 does not support *data:* url schema on links.
- - IE10 and above and Edge are supported via the Microsoft-specific `msOpenOrSaveBlob` method.
+ - Internet Explorer is not supported since 3.9.17. The `msSaveBlob` / `msOpenOrSaveBlob` code paths and the *data:* URL fallback were removed.
 
 # Test
 
