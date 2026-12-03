@@ -169,17 +169,9 @@ export const tableToCSV = function(table:HTMLTableElement, csvDelimiter:string =
 };
 
 export const createDownloadLink = function(anchor:HTMLAnchorElement, base64data:string, exporttype:string, filename:string) : boolean {
-    if (window.navigator.msSaveBlob) {
-        const blob = b64toBlob(base64data, exporttype);
-        window.navigator.msSaveBlob(blob, filename);
-        return false;
-    } else if (window.URL.createObjectURL) {
-        const blob = b64toBlob(base64data, exporttype);
-        anchor.href = window.URL.createObjectURL(blob);
-    } else {
-        anchor.download = filename;
-        anchor.href = "data:" + exporttype + ";base64," + base64data;
-    }
+    const blob = b64toBlob(base64data, exporttype);
+    anchor.href = window.URL.createObjectURL(blob);
+    anchor.download = filename;
 
     // Return true to allow the link to work
     return true;
