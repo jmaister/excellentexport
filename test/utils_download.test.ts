@@ -45,8 +45,7 @@ describe('download helpers', function() {
             expect(anchor.href.startsWith('blob:')).toBe(true);
         });
 
-        // Known bug in master: the createObjectURL branch does not set anchor.download. Remove .fails once fixed.
-        it.fails('should set the download file name on the anchor', function() {
+        it('should set the download file name on the anchor', function() {
             const anchor = document.createElement('a');
 
             utils.createDownloadLink(anchor, utils.base64('data'), 'application/csv', 'file.csv');

@@ -63,8 +63,7 @@ describe('excel() and csv() public API', function() {
             expect(decodeKeepingBOM(await blobBytesOf(anchor))).toBe('﻿Name;Qty\nJohn;2\n');
         });
 
-        // Known bug in master: createDownloadLink does not set anchor.download. Remove .fails once fixed.
-        it.fails('should set the download file name to export.csv', function() {
+        it('should set the download file name to export.csv', function() {
             const anchor = document.getElementById('anchor') as HTMLAnchorElement;
             ExcellentExport.csv(anchor, 'tbl');
 
@@ -97,8 +96,7 @@ describe('excel() and csv() public API', function() {
             expect(await blobTextOf(anchor)).toContain('<x:Name>Worksheet</x:Name>');
         });
 
-        // Known bug in master: createDownloadLink does not set anchor.download. Remove .fails once fixed.
-        it.fails('should set the download file name to export.xls', function() {
+        it('should set the download file name to export.xls', function() {
             const anchor = document.getElementById('anchor') as HTMLAnchorElement;
             ExcellentExport.excel(anchor, 'tbl', 'People');
 
